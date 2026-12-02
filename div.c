@@ -1,0 +1,40 @@
+#include "apc.h"
+
+void division(node *head_l1, node *head_op2,node *tail_op2, node **headR, node **tailR)
+{
+  node *head_op1=NULL;
+  node *tail_op1=NULL;
+  node *temp_l1=head_l1;
+  node *head_SR=NULL;
+  node *tail_SR=NULL;
+  int sub_count=0;
+  insert_last(&head_op1,&tail_op1,temp_l1->data);
+  while(compare_list(head_op1,head_op2)==OPERAND2)//if operand1 is less than operand2 then keep adding digits from operand1 to operand1 until it becomes greater than or equal to operand2
+  {
+    temp_l1=temp_l1->next;
+   insert_last(&head_op1,&tail_op1,temp_l1->data);
+  }
+  while(temp_l1!=NULL)//while there are still digits left in operand1
+  { sub_count=0;
+  while(compare_list(head_op1,head_op2)==OPERAND1
+         ||compare_list(head_op1,head_op2)==SAME)
+  {
+    
+  subtraction(tail_op1,tail_op2,&head_SR,&tail_SR);//subtract operand2 from operand1 and store the result in a new list
+  sub_count++;
+  delete_list(&head_op1,&tail_op1);
+  head_op1=head_SR;
+  tail_op1=tail_SR;
+  head_SR=NULL;
+  tail_SR=NULL;
+  
+  }
+  insert_last(headR,tailR,sub_count);
+ 
+ 
+  temp_l1=temp_l1->next;
+   if(temp_l1)
+  insert_last(&head_op1,&tail_op1,temp_l1->data);
+   remove_pre_zeros(&head_op1);
+}
+}
