@@ -174,18 +174,21 @@ int main(int argc, char *argv[])
 				if(sign_op1==1 && sign_op2==1)//if both operands are negative then multiplication is performed and result is positive
 				{
 					multiplication(tail1,tail2,&headR,&tailR);
+					 remove_pre_zeros(&headR);
 					printf("Result: ");
 					print_list(headR);
 				}
 				else if(sign_op1==0 && sign_op2==0)//if both operands are positive then multiplication is performed and result is positive
 				{
 					multiplication(tail1,tail2,&headR,&tailR);
+					remove_pre_zeros(&headR);
 					printf("Result: ");
 					print_list(headR);
 				}
 				else
 				{
 					multiplication(tail1,tail2,&headR,&tailR);
+					remove_pre_zeros(&headR);
 					printf("Result: -");
 					print_list(headR);
 				}
@@ -196,6 +199,11 @@ int main(int argc, char *argv[])
 	          remove_pre_zeros(&headR);
 			  if(sign_op1==1 && sign_op2==1)//if both operands are negative then division is performed and result is positive
 			  {
+				 if(head2->data==0)//if operand2 is zero then division cannot be performed
+				  {
+					  printf("Error: Division cannot be performed\n");
+					  return 0;
+				  }
 				  division(head1,head2,tail2,&headR,&tailR);
 				  printf("Result: ");
 				  print_list(headR);
@@ -207,10 +215,7 @@ int main(int argc, char *argv[])
 					  printf("Error: Division cannot be performed\n");
 					  return 0;
 				  }
-				  {
-					  printf("Error: Division cannot be performed\n");
-					  return 0;
-				  }
+				 
 				  division(head1,head2,tail2,&headR,&tailR);
 				  printf("Result: ");
 				  print_list(headR);
