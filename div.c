@@ -8,12 +8,27 @@ void division(node *head_l1, node *head_op2,node *tail_op2, node **headR, node *
   node *head_SR=NULL;
   node *tail_SR=NULL;
   int sub_count=0;
-  insert_last(&head_op1,&tail_op1,temp_l1->data);
-  while(compare_list(head_op1,head_op2)==OPERAND2)//if operand1 is less than operand2 then keep adding digits from operand1 to operand1 until it becomes greater than or equal to operand2
-  {
-    temp_l1=temp_l1->next;
-   insert_last(&head_op1,&tail_op1,temp_l1->data);
-  }
+  if (temp_l1 == NULL)
+    return;
+
+insert_last(&head_op1, &tail_op1, temp_l1->data);
+
+while (temp_l1 != NULL &&
+       compare_list(head_op1, head_op2) == OPERAND2)
+{
+    temp_l1 = temp_l1->next;
+
+    if (temp_l1 != NULL)
+        insert_last(&head_op1, &tail_op1, temp_l1->data);
+}
+
+if (temp_l1 == NULL &&
+    compare_list(head_op1, head_op2) == OPERAND2)
+{
+    insert_last(headR, tailR, 0);
+    return;
+}
+
   while(temp_l1!=NULL)//while there are still digits left in operand1
   { sub_count=0;
   while(compare_list(head_op1,head_op2)==OPERAND1
